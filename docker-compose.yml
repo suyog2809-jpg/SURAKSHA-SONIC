@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  suraksha-sonic:
+    build: .
+    container_name: suraksha-sonic-command-center
+    ports:
+      - "8000:8000"
+    environment:
+      - OPERATING_MODE=DEMONSTRATION
+      - ENVIRONMENT=production
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    restart: unless-stopped

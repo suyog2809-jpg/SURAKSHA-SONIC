@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: suraksha-sonic
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/generate_sample_wavs.py
+    startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: OPERATING_MODE
+        value: DEMONSTRATION
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CONFIDENCE_THRESHOLD
+        value: "0.60"
+      - key: CRITICAL_THREAT_THRESHOLD
+        value: "0.75"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: suraksha-sonic-db
+          property: connectionString
+      - key: N8N_ENABLED
+        value: "false"
+
+databases:
+  - name: suraksha-sonic-db
+    plan: free
+    databaseName: suraksha_sonic
+    user: suraksha_sonic_user

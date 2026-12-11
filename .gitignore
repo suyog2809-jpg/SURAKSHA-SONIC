@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend_env/
+venv/
+env/
+.pytest_cache/
+
+# Databases & local data
+data/suraksha_sonic.db
+data/suraksha_sonic.db-journal
+data/uploads/*
+!data/uploads/.gitkeep
+!data/sample_audio/*
+
+# Node / Frontend
+node_modules/
+dist/
+.DS_Store
+
+# Environment & Logs
+.env
+.env.local
+*.log
+SURAKSHA-SONIC.zip
+reports/*
+!reports/.gitkeep
+
+# IDEs
+.idea/
+.vscode/
+*.swp

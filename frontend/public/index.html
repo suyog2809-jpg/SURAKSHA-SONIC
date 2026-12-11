@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SURAKSHA-SONIC — Acoustic Intelligence & Border Monitoring</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Theme Stylesheet -->
+  <link rel="stylesheet" href="/static/styles.css?v=1.2">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            deep: '#070B14',
+            surface: '#0E1626',
+            card: '#141F36',
+            borderSubtle: '#20304C',
+            accentCyan: '#06B6D4',
+            accentBlue: '#3B82F6',
+            statusNormal: '#10B981',
+            statusWarning: '#F59E0B',
+            statusCritical: '#EF4444'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-deep text-slate-100 flex flex-col h-screen overflow-hidden">
+
+  <!-- TOP COMMAND BAR -->
+  <header class="min-h-[4.25rem] border-b border-[#20304C] bg-[#0A101D] px-6 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center space-x-3.5 shrink-0 py-2">
+      <!-- Shield / Acoustic Radar Icon -->
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-cyan-950/40 shrink-0">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+      </div>
+      <div class="flex flex-col justify-center">
+        <div class="flex items-center space-x-2 leading-none">
+          <span class="font-extrabold text-lg tracking-wider text-white">SURAKSHA-SONIC</span>
+          <span class="text-[10px] px-2 py-0.5 rounded font-mono font-medium badge-simulated" id="badge-mode">DEMONSTRATION MODE</span>
+        </div>
+        <div class="text-[11px] text-slate-400 font-medium tracking-wide mt-1.5 leading-none">
+          Hearing Danger, Securing Borders
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Telemetry & Health Pills -->
+    <div class="hidden lg:flex items-center space-x-3 text-xs font-mono">
+      <div class="px-2.5 py-1 rounded bg-[#141F36] border border-[#20304C] flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span class="text-slate-400">BACKEND:</span>
+        <span class="text-emerald-400 font-semibold" id="health-backend">ONLINE</span>
+      </div>
+      <div class="px-2.5 py-1 rounded bg-[#141F36] border border-[#20304C] flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+        <span class="text-slate-400">AI MODEL:</span>
+        <span class="text-cyan-400 font-semibold" id="health-ai">DEMO ADAPTER</span>
+      </div>
+      <div class="px-2.5 py-1 rounded bg-[#141F36] border border-[#20304C] flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-slate-400" id="health-hardware-dot"></span>
+        <span class="text-slate-400">ARDUINO:</span>
+        <span class="text-slate-300 font-semibold" id="health-hardware">DISCONNECTED</span>
+      </div>
+      <div class="px-2.5 py-1 rounded bg-[#141F36] border border-[#20304C] flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping" id="ws-indicator"></span>
+        <span class="text-slate-400">LIVE FEED:</span>
+        <span class="text-emerald-400 font-semibold" id="ws-status">STREAMING</span>
+      </div>
+      <div class="px-3 py-1 rounded bg-[#10192A] border border-[#20304C] text-slate-300" id="live-clock">
+        --:--:-- UTC
+      </div>
+    </div>
+  </header>
+
+  <!-- DEMONSTRATION SCENARIOS CONTROL BANNER -->
+  <div class="bg-[#0D1525] border-b border-[#20304C] px-6 py-2 flex flex-wrap items-center justify-between text-xs gap-2 shrink-0">
+    <div class="flex items-center space-x-2">
+      <span class="flex h-2 w-2 relative">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+      </span>
+      <span class="font-mono font-semibold text-slate-300">DEMO SCENARIOS:</span>
+      <span class="text-slate-400 hidden sm:inline">Trigger calibrated acoustic events to test AI classification, TDOA & alerts:</span>
+    </div>
+    <div class="flex items-center flex-wrap gap-1.5 font-mono">
+      <button onclick="triggerScenario('SCENARIO_A')" class="px-2 py-1 rounded bg-[#172540] hover:bg-blue-900/40 border border-blue-700/40 text-blue-300 transition" title="Diesel vehicle engine harmonics on MIC-01">A: Vehicle</button>
+      <button onclick="triggerScenario('SCENARIO_B')" class="px-2 py-1 rounded bg-[#172540] hover:bg-amber-900/40 border border-amber-700/40 text-amber-300 transition" title="Perimeter gravel footsteps near MIC-02">B: Footsteps</button>
+      <button onclick="triggerScenario('SCENARIO_C')" class="px-2 py-1 rounded bg-[#172540] hover:bg-cyan-900/40 border border-cyan-700/40 text-cyan-300 transition" title="Ambient wind swell across all 6 mics">C: Environment</button>
+      <button onclick="triggerScenario('SCENARIO_D')" class="px-2 py-1 rounded bg-[#172540] hover:bg-slate-700/40 border border-slate-600/40 text-slate-300 transition" title="50Hz generator hum near MIC-05">D: Machinery</button>
+      <button onclick="triggerScenario('SCENARIO_E')" class="px-2 py-1 rounded bg-[#172540] hover:bg-red-900/40 border border-red-700/40 text-red-300 transition font-bold" title="Critical gunshot shockwave + vehicle">E: Threat Overlap</button>
+      <button onclick="triggerScenario('SCENARIO_F')" class="px-2 py-1 rounded bg-[#172540] hover:bg-rose-900/40 border border-rose-700/40 text-rose-300 transition" title="MIC-04 sensor telemetry disconnect">F: Sensor Fault</button>
+      <span class="text-slate-600 mx-1">|</span>
+      <button onclick="controlSim('pause')" id="btn-pause" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Pause</button>
+      <button onclick="controlSim('resume')" id="btn-resume" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700">Resume</button>
+      <button onclick="controlSim('reset')" class="px-2 py-1 rounded bg-slate-800 hover:bg-red-950 text-rose-400 border border-slate-700" title="Clear test events & restore baseline">Reset Data</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER: SIDEBAR + CONTENT -->
+  <div class="flex flex-1 overflow-hidden">
+    <!-- NAVIGATION SIDEBAR -->
+    <aside class="w-64 border-r border-[#20304C] bg-[#0A101D] flex flex-col justify-between shrink-0 overflow-y-auto">
+      <div class="py-4">
+        <div class="px-4 pb-2 text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase">
+          Command Sections
+        </div>
+        <nav class="space-y-0.5 text-sm font-medium">
+          <a href="#overview" onclick="navigate('overview')" id="nav-overview" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+            <span>1. Overview</span>
+          </a>
+          <a href="#live-monitoring" onclick="navigate('live-monitoring')" id="nav-live-monitoring" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            <span>2. Live Monitoring</span>
+          </a>
+          <a href="#microphone-network" onclick="navigate('microphone-network')" id="nav-microphone-network" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z" /></svg>
+            <span>3. Microphone Network</span>
+          </a>
+          <a href="#ai-sound-intelligence" onclick="navigate('ai-sound-intelligence')" id="nav-ai-sound-intelligence" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+            <span>4. AI Sound Intelligence</span>
+          </a>
+          <a href="#tdoa-analysis" onclick="navigate('tdoa-analysis')" id="nav-tdoa-analysis" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>5. TDOA Analysis</span>
+          </a>
+          <a href="#gis-monitoring" onclick="navigate('gis-monitoring')" id="nav-gis-monitoring" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
+            <span>6. GIS Monitoring</span>
+          </a>
+          <a href="#alert-centre" onclick="navigate('alert-centre')" id="nav-alert-centre" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+            <div class="flex items-center justify-between flex-1">
+              <span>7. Alert Centre</span>
+              <span id="nav-alert-badge" class="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-red-950 text-red-300 border border-red-700/60 hidden">0</span>
+            </div>
+          </a>
+          <a href="#event-history" onclick="navigate('event-history')" id="nav-event-history" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>8. Event History</span>
+          </a>
+          <a href="#analytics" onclick="navigate('analytics')" id="nav-analytics" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+            <span>9. Analytics & Reports</span>
+          </a>
+          <a href="#hardware-integration" onclick="navigate('hardware-integration')" id="nav-hardware-integration" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>
+            <div class="flex items-center justify-between flex-1">
+              <span>10. LOC Hardware Model</span>
+              <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/80">PROTOTYPE</span>
+            </div>
+          </a>
+          <a href="#settings" onclick="navigate('settings')" id="nav-settings" class="flex items-center space-x-3 px-4 py-2.5 text-slate-300 hover:bg-[#141F36] hover:text-white transition">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            <span>11. System Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="p-4 border-t border-[#20304C] text-[11px] text-slate-400 space-y-1">
+        <p class="font-semibold text-slate-300">SURAKSHA-SONIC v1.0.0</p>
+        <p>Acoustic Defense Intelligence</p>
+        <p class="text-[10px] text-slate-400 font-mono pt-1">Designed by Suyog Pawar</p>
+      </div>
+    </aside>
+
+    <!-- CONTENT VIEWPORT -->
+    <main class="flex-1 overflow-y-auto p-6 bg-[#070B14]" id="app-viewport">
+      <!-- Dynamic Content Rendered Here via app.js -->
+      <div class="flex flex-col items-center justify-center h-full text-slate-400 font-mono space-y-3">
+        <div class="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+        <div class="text-sm font-semibold text-slate-200">Initializing Command Center Subsystems...</div>
+        <div class="text-xs text-slate-500">Mounting acoustic monitoring pipelines & digital twins</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- OPERATOR NOTE / MODAL CONTAINER -->
+  <div id="modal-container" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-backdrop p-4">
+    <div id="modal-content" class="bg-[#141F36] border border-[#324D7A] rounded-lg max-w-2xl w-full p-6 shadow-2xl space-y-4">
+      <!-- Content injected by JS -->
+    </div>
+  </div>
+
+  <!-- Main JavaScript App -->
+  <script src="/static/app.js?v=1.4"></script>
+  <!-- Fallback loader for relative or direct file deployments -->
+  <script>
+    if (typeof navigate !== 'function') {
+      var fallbackTag = document.createElement('script');
+      fallbackTag.src = 'app.js';
+      document.body.appendChild(fallbackTag);
+    }
+  </script>
+  <!-- Subsystem Startup Watchdog: Guarantees main content view renders immediately -->
+  <script>
+    (function() {
+      function forceEnsureDashboardLoaded() {
+        var vp = document.getElementById('app-viewport');
+        if (vp && (!vp.children.length || vp.textContent.includes('Initializing Command Center Subsystems'))) {
+          console.log('[SURAKSHA-SONIC Watchdog] Triggering startup render...');
+          if (typeof navigate === 'function') {
+            var hash = window.location.hash.replace('#', '') || 'overview';
+            navigate(hash);
+          } else if (typeof renderOverviewPage === 'function') {
+            renderOverviewPage();
+          }
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', forceEnsureDashboardLoaded);
+      } else {
+        forceEnsureDashboardLoaded();
+      }
+      setTimeout(forceEnsureDashboardLoaded, 150);
+      setTimeout(forceEnsureDashboardLoaded, 600);
+      setTimeout(forceEnsureDashboardLoaded, 1800);
+    })();
+  </script>
+</body>
+</html>

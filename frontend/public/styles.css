@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@media (max-width: 767px) {
+  body > .flex.flex-1.overflow-hidden {
+    flex-direction: column;
+  }
+  body > .flex.flex-1.overflow-hidden > aside {
+    width: 100% !important;
+    max-height: 3.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  body > .flex.flex-1.overflow-hidden > aside > div:first-child {
+    width: max-content;
+  }
+  body > .flex.flex-1.overflow-hidden > aside > div:first-child > div {
+    display: none;
+  }
+  body > .flex.flex-1.overflow-hidden > aside nav {
+    display: flex;
+  }
+  body > .flex.flex-1.overflow-hidden > aside nav a {
+    white-space: nowrap;
+    border-left: 0;
+  }
+  body > .flex.flex-1.overflow-hidden > aside > div:last-child {
+    display: none;
+  }
+  header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  #app-viewport {
+    padding: 1rem !important;
+  }
+}
+
+:root {
+  --bg-deep: #070B14;
+  --bg-surface: #0E1626;
+  --bg-card: #141F36;
+  --bg-card-hover: #1A2846;
+  --border-subtle: #20304C;
+  --border-active: #324D7A;
+  --accent-cyan: #06B6D4;
+  --accent-blue: #3B82F6;
+  --status-normal: #10B981;
+  --status-warning: #F59E0B;
+  --status-critical: #EF4444;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  height: 100vh;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-active);
+}
+
+/* Command Center Card */
+.card-defense {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+.card-defense:hover {
+  border-color: var(--border-active);
+}
+
+/* Pulsing radar dot */
+@keyframes radar-pulse {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.9; }
+}
+
+.radar-ping {
+  animation: radar-pulse 2s infinite ease-in-out;
+}
+
+/* Glowing text */
+.glow-cyan {
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+}
+.glow-red {
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+.glow-green {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Audio Signal Meter Bar */
+.meter-bar {
+  transition: width 0.15s ease-out;
+}
+
+/* Badge colors */
+.badge-simulated {
+  background: rgba(99, 102, 241, 0.15);
+  color: #A5B4FC;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+.badge-critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #FCA5A5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #FCD34D;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+.badge-info {
+  background: rgba(6, 182, 212, 0.15);
+  color: #67E8F9;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+.badge-normal {
+  background: rgba(16, 185, 129, 0.15);
+  color: #6EE7B7;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Active navigation link */
+.nav-item-active {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.05) 100%);
+  color: #60A5FA !important;
+  border-left: 3px solid #3B82F6;
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  background-color: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================================================
+   LOC HARDWARE MODEL DIGITAL TWIN STYLES
+   ========================================================================== */
+
+/* Animated Signal Transmission Lines */
+@keyframes signal-dash-active {
+  0% { stroke-dashoffset: 40; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes signal-pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(6, 182, 212, 0.4)); opacity: 0.8; }
+  50% { filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.9)); opacity: 1; }
+}
+
+.signal-bus-active {
+  stroke-dasharray: 6 4;
+  animation: signal-dash-active 1.4s linear infinite;
+}
+
+.signal-bus-alert {
+  stroke-dasharray: 8 4;
+  stroke: #EF4444 !important;
+  animation: signal-dash-active 0.6s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.9));
+}
+
+.signal-bus-inactive {
+  stroke-dasharray: 3 6;
+  opacity: 0.35;
+}
+
+/* Plywood Diorama Frame */
+.plywood-frame {
+  background: linear-gradient(135deg, #18120c 0%, #2a1c12 50%, #1c140e 100%);
+  border: 4px solid #5a3e28;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  position: relative;
+}
+
+.plywood-frame::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 1px dashed rgba(160, 120, 80, 0.25);
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+/* Microphone Interactive Marker Group */
+.mic-interactive-marker {
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mic-interactive-marker:hover {
+  transform: scale(1.15);
+}
+
+.mic-marker-selected circle.marker-core {
+  stroke: #06B6D4 !important;
+  stroke-width: 3.5px !important;
+  filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.95));
+}
+
+.mic-marker-selected .marker-label-bg {
+  fill: #0E7490 !important;
+}
+
+/* Concentric Sensor Radar Sweep */
+@keyframes sensor-sonar-wave {
+  0% { r: 12px; opacity: 0.8; stroke-width: 2px; }
+  100% { r: 36px; opacity: 0; stroke-width: 0.5px; }
+}
+
+.sonar-wave {
+  animation: sensor-sonar-wave 2.2s cubic-bezier(0.1, 0.5, 0.1, 1) infinite;
+}
+
+/* Indian National Flag Subtle Flutter */
+@keyframes flag-flutter {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(1.5deg) scaleX(0.98); }
+}
+
+.flag-flutter {
+  transform-origin: left center;
+  animation: flag-flutter 2.5s ease-in-out infinite;
+}
